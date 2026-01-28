@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #eef2f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .buttons a {
+            padding: 18px 40px;
+            background-color: #007BFF;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+
+        .buttons a:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 86, 179, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome, {{ username }} <small style="font-size: 18px; color: #555;">(Manager)</small></h1>
+    
+    <div class="buttons">
+        <a href="{{ url_for('manage_medical_records') }}">Manage Medical Records</a>
+        <a href="{{ url_for('view_all_appointments') }}">View All Appointments</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Patient</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333333;
+            font-size: 1.8rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #26a69a;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 14px;
+            font-size: 1rem;
+            background-color: #26a69a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1e8e7e;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #26a69a;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Add New Patient</h1>
+        <form id="add-patient-form">
+            <input type="text" id="name" placeholder="Patient Name" required>
+            <input type="number" id="age" placeholder="Patient Age" required>
+            <input type="text" id="gender" placeholder="Gender" required>
+            <input type="text" id="contact_number" placeholder="Contact Number" required>
+            <textarea id="address" placeholder="Address" required></textarea>
+            <textarea id="medical-history" placeholder="Medical History" required></textarea>
+            <input type="date" id="admission-date" required>
+            <button type="submit">Add Patient</button>
+        </form>
+
+        <a href="/">← Back to Home</a>
+    </div>
+
+    <script>
+        document.getElementById('add-patient-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const contact_number = document.getElementById('contact_number').value;
+            const address = document.getElementById('address').value;
+            const medicalHistory = document.getElementById('medical-history').value;
+            const admissionDate = document.getElementById('admission-date').value;
+
+            fetch('http://localhost:5000/add_patient', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, age, gender, contact_number, address, medicalHistory, admissionDate })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('✅ Patient added successfully!');
+                document.getElementById('add-patient-form').reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('❌ Failed to add patient!');
+            });
+        });
+    </script>
+
+</body>
+</html>
